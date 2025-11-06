@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Calculadora con OpenAI + LaTeX</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+  />
+
+  <script
+    id="MathJax-script"
+    async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  ></script>
+
+  <style>
+    /* Aseguramos que el fondo cubra toda la altura */
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      /* Un fondo de gradiente sutil */
+      background: linear-gradient(170deg, #f8f9fa 0%, #e9ecef 100%);
+      /* Para el footer sticky */
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      /* Sombra suave para la barra de navegación */
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .card {
+      /* Bordes más suaves */
+      border-radius: 0.75rem;
+      /* Quitamos el borde por defecto para que la sombra haga el trabajo */
+      border: 0;
+    }
+
+    .latex-box {
+      min-height: 80px; /* Un poco más de altura */
+      padding: 1rem;
+      background: #ffffff;
+      border-radius: 0.5rem;
+      border: 1px solid #dee2e6;
+      /* Centrado vertical y horizontal del contenido */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Tipografía para el resultado */
+      font-size: 1.25rem;
+      transition: all 0.3s ease;
+      overflow-x: auto; /* Para expresiones muy largas */
+    }
+
+    /* Estilo para el texto de "Sin resultado" */
+    .latex-box .placeholder-text {
+      font-style: italic;
+      font-size: 1rem;
+      font-weight: 300;
+      color: #6c757d; /* text-muted */
+    }
+
+    /* El footer se pega al fondo */
+    footer {
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">
+        <i class="bi bi-calculator-fill me-2 text-primary"></i>
+        Calculadora IA + LaTeX
+      </a>
+    </div>
+  </nav>
+
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-xl-7">
+        <div class="card shadow-lg border-0 rounded-3">
+          <div class="card-body p-4 p-md-5">
+            
+            <h3 class="card-title mb-3 fw-light text-center">
+              <i class="bi bi-cpu me-2"></i>
+              Evaluar Operación Matemática
+            </h3>
+            
+            <p class="text-center text-muted mb-4">
+              Escribe una operación, ej: <code>(3^2 + 4^2) / 2</code> o
+              <code>integral de x^2</code>.
+            </p>
+
+            <div class="mb-3">
+              <label for="operationInput" class="form-label fw-bold">
+                Operación matemática
+              </label>
+              <div class="input-group input-group-lg">
+                <span class="input-group-text bg-light">
+                  <i class="bi bi-input-cursor-text"></i>
+                </span>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="operationInput"
+                  placeholder="Ejemplo: (3*5 + 2)/7"
+                />
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end mb-4">
+              <button id="btnClear" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-arrow-clockwise me-2"></i>
+                Limpiar
+              </button>
+              <button id="btnEvaluate" class="btn btn-primary btn-lg">
+                <i class="bi bi-check-lg me-2"></i>
+                Evaluar
+              </button>
+            </div>
+
+            <div id="statusMessage" class="mb-3 text-muted text-center"></div>
+
+            <h6 class="text-uppercase text-muted small fw-bold text-center">
+              Resultado Numérico
+            </h6>
+            <div class="latex-box mb-3 bg-light shadow-sm" id="resultValue">
+              <span class="placeholder-text">Sin resultado aún…</span>
+            </div>
+
+            <h6 class="text-uppercase text-muted small fw-bold text-center mt-4">
+              Expresión en LaTeX
+            </h6>
+            <div class="latex-box" id="resultLatex">
+              <span class="placeholder-text">Sin resultado aún…</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="mt-auto text-center py-4">
+    <p class="text-muted small">
+      Desarrollado por Osvaldo Jimenez Hernandez | Instituto Tecnológico de Pachuca
+    </p>
+  </footer>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+  ></script>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
